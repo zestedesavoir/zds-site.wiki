@@ -47,12 +47,10 @@ Note : dans cet article, nous utilisons un système basé sur Debian qui lie pyt
 
 Tout d’abord, assurons nous d’avoir les paquets nécessaires :
 
-1
-# aptitude install python-2.7 python-pip
+`aptitude install python-2.7 python-pip`
 Nous allons maintenant lancer l’installation de l’ensemble des dépendances Python. Vous voyez le fichier requirements.txt à la racine du projet ? C’est lui qui renseigne toutes les dépendances et que nous allons faire avaler à pip :
 
-1
-$ pip install --user -r requirements.txt
+`pip install --user -r requirements.txt`
 Ça devrait prendre un peu de temps, alors soyez patients. En effet, pip va télécharger et installer un à un les différents paquets, voire même les compiler pour certains… Pfiou !
 
 Note : plutôt que d’installer les paquets dans votre environnement utilisateur, vous pouvez envisager (et il est même très fortement conseillé) d’utiliser un environnement dédié au site grâce à virtualenv.
