@@ -47,7 +47,7 @@ Comment étendre de `base.html` ?
 
 Il faut simplement placer l'ordre suivant tout en haut de votre template :
 
-```twig
+```.twig
 {% extends "base.html" %}
 ```
 
