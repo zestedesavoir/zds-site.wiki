@@ -135,7 +135,7 @@ Forme (gris) | Bleu | Rouge | Vert | Jaune | Utilisable dans la sidebar mobile
 .lock | .blue | | | | **Oui**
 .cross | .blue | .red | | | **Oui**
 .pin | .blue | | | | **Oui**
-.arrow-right | .blue | | | **Oui**
+.arrow-right | .blue | | | | **Oui**
 .star | .blue | | | .yellow | **Oui**
 
 
