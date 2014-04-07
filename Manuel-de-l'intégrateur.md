@@ -47,7 +47,7 @@ Comment étendre de `base.html` ?
 
 Il faut simplement placer l'ordre suivant tout en haut de votre template :
 
-```.twig
+```html
 {% extends "base.html" %}
 ```
 
@@ -131,7 +131,7 @@ Forme (gris) | Bleu | Rouge | Vert | Jaune | Utilisable dans la sidebar mobile
 -------------|------|-------|------|-------|----------------------------------
 `.view` (œil)  | `.blue` | | | | **Oui**
 `.edit` (crayon)  | | | | | Non
-`.alert` (triangle /!\) | | | | | Non
+`.alert` (triangle /!\\) | | | | | Non
 `.cite` (bulle message) | | | | | Non
 `.tick` (coche) | | | `.active` | | **Oui**
 `.upvote` (pouce vers le haut) | | | `.voted` | | Non
