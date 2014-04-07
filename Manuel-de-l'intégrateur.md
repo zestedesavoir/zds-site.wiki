@@ -132,7 +132,7 @@ Forme (gris) | Bleu | Rouge | Vert | Jaune | Utilisable dans la sidebar mobile
 `.alert` (triangle /!\) | | | | | Non
 `.cite` (bulle message) | | | | | Non
 `.tick` (coche) | | | `.active` | | **Oui**
-`.upvote` (pouce vers le haut) | | | .voted | | Non
+`.upvote` (pouce vers le haut) | | | `.voted` | | Non
 `.downvote` (pour vers le bas) | | `.voted` | | | Non
 `.lock` (cadenas) | `.blue` | | | | **Oui**
 `.cross` (croix) | `.blue` | `.red` | | | **Oui**
