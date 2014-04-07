@@ -124,7 +124,7 @@ Parties génériques
 Une palette d'icône est disponible. Elles seront principalement utilisées dans la sidebar mais peuvent être utilisés à quelques autres endroits dans le contenu. Pour les utiliser, il suffit d'ajouter la classe `ico-after` accompagné d'une des classes suivantes, voire de la variante de couleur en plus. Voici la liste des icônes disponibles actuellement :
 
 Forme (gris) | Bleu | Rouge | Vert | Jaune | Utilisable dans la sidebar mobile
-------------------------------------------------------------------------------
+-------------|------|-------|------|-------|----------------------------------
 .view (œil)  | .blue | | | | **Oui**
 .edit (crayon)  | | | | | Non
 .alert (triangle /!\) | | | | | Non
