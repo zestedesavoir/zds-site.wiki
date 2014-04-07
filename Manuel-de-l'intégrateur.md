@@ -47,7 +47,9 @@ Comment étendre de `base.html` ?
 
 Il faut simplement placer l'ordre suivant tout en haut de votre template :
 
-	{% extends "base.html" %}
+```twig
+{% extends "base.html" %}
+```
 
 Vous aurez alors accès à tous les `blocks`, que vous *devrez* utiliser.
 
