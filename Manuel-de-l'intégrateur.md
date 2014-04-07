@@ -1,7 +1,9 @@
-Introduction au manuel de l'intégrateur
-=======================================
-
 Cette page a pour but de décrire la façon dont chacune des pages doit être intégrée pour correspondre à la structure globale et profiter pleinement de tous les éléments de design disponibles.
+
+
+
+Introduction
+============
 
 
 Structure générale
@@ -125,18 +127,18 @@ Une palette d'icône est disponible. Elles seront principalement utilisées dans
 
 Forme (gris) | Bleu | Rouge | Vert | Jaune | Utilisable dans la sidebar mobile
 -------------|------|-------|------|-------|----------------------------------
-.view (œil)  | .blue | | | | **Oui**
-.edit (crayon)  | | | | | Non
-.alert (triangle /!\) | | | | | Non
-.cite (bulle message) | | | | | Non
-.tick (coche) | | | .active | | **Oui**
-.upvote (pouce vers le haut) | | | .voted | | Non
-.downvote | | .voted | | | Non
-.lock | .blue | | | | **Oui**
-.cross | .blue | .red | | | **Oui**
-.pin | .blue | | | | **Oui**
-.arrow-right | .blue | | | | **Oui**
-.star | .blue | | | .yellow | **Oui**
+`.view` (œil)  | `.blue` | | | | **Oui**
+`.edit` (crayon)  | | | | | Non
+`.alert` (triangle /!\) | | | | | Non
+`.cite` (bulle message) | | | | | Non
+`.tick` (coche) | | | `.active` | | **Oui**
+`.upvote` (pouce vers le haut) | | | .voted | | Non
+`.downvote` (pour vers le bas) | | `.voted` | | | Non
+`.lock` (cadenas) | `.blue` | | | | **Oui**
+`.cross` (croix) | `.blue` | `.red` | | | **Oui**
+`.pin` (punaise) | `.blue` | | | | **Oui**
+`.arrow-right` (flèche vers la droite) | `.blue` | | | | **Oui**
+`.star` (étoile) | `.blue` | | | `.yellow` | **Oui**
 
 
 Le contenu en détail
