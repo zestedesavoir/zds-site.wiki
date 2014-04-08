@@ -73,7 +73,7 @@ Les `blocks` importants
 
 Le block `breadcrumb` contient simplement une liste, chaque élément de la liste doit contenir un lien (sauf le dernier élément puisqu'il représente la page courante). Voici un exemple :
 
-```django
+```html+django
 	{% block breadcrumb %}
 	    <li><a href="{{ url }}">{{ titre }}</a></li>
 	    <li>Page courante</li>
@@ -84,7 +84,7 @@ Le block `breadcrumb` contient simplement une liste, chaque élément de la list
 
 `sidebar` qui contient la barre latérale gauche, dite "sidebar" donc. Le code minimal est le suivant : 
 
-```django
+```html+django
 	{% block sidebar %}
 		<aside class="sidebar">
 			<!-- Votre code HTML -->
@@ -110,7 +110,7 @@ Attention : Ne mettre que du texte. Le balisage est géré dans `base.html`
 
 `content` contient le corps de la page.
 
-```django
+```html+django
 	{% block content %}
 		<!-- Votre contenu HTML -->
 	{% endblock %}
