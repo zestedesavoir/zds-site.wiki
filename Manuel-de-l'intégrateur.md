@@ -47,7 +47,7 @@ Comment étendre de `base.html` ?
 
 Il faut simplement placer l'ordre suivant tout en haut de votre template :
 
-```html
+```django
 {% extends "base.html" %}
 ```
 
@@ -61,9 +61,11 @@ Les `blocks` importants
 
 `title` qui contient le titre : 
 
+```django
 	{% block title %}
 		Votre titre
 	{% endblock %}
+```
 
 À placer de préférence en haut de votre template (avant le contenu, mais après l'`extends`).
 
@@ -71,28 +73,34 @@ Les `blocks` importants
 
 Le block `breadcrumb` contient simplement une liste, chaque élément de la liste doit contenir un lien (sauf le dernier élément puisqu'il représente la page courante). Voici un exemple :
 
+```django
 	{% block breadcrumb %}
 	    <li><a href="{{ url }}">{{ titre }}</a></li>
 	    <li>Page courante</li>
 	{% endblock %}
+```
 
 ### La barre latérale gauche
 
 `sidebar` qui contient la barre latérale gauche, dite "sidebar" donc. Le code minimal est le suivant : 
 
+```django
 	{% block sidebar %}
 		<aside class="sidebar">
 			<!-- Votre code HTML -->
 		</aside>
 	{% endblock %}
+```
 
 ### Titre et sous-titre (h1, h2)
 
 `headline` qui n'est autre que le titre principal de la page (obligatoire) : 
 
+```django
 	{% block headline %}
 		Forum général
 	{% endblock %}
+```
 
 Attention : Ne mettre que du texte. Le balisage est géré dans `base.html`
 
@@ -102,9 +110,11 @@ Attention : Ne mettre que du texte. Le balisage est géré dans `base.html`
 
 `content` contient le corps de la page.
 
+```django
 	{% block content %}
 		<!-- Votre contenu HTML -->
 	{% endblock %}
+```
 
 
 Consignes
