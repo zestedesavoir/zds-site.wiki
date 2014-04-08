@@ -62,9 +62,9 @@ Les `blocks` importants
 `title` qui contient le titre : 
 
 ```django
-	{% block title %}
-		Votre titre
-	{% endblock %}
+{% block title %}
+	Votre titre
+{% endblock %}
 ```
 
 À placer de préférence en haut de votre template (avant le contenu, mais après l'`extends`).
@@ -74,10 +74,10 @@ Les `blocks` importants
 Le block `breadcrumb` contient simplement une liste, chaque élément de la liste doit contenir un lien (sauf le dernier élément puisqu'il représente la page courante). Voici un exemple :
 
 ```html+django
-	{% block breadcrumb %}
-	    <li><a href="{{ url }}">{{ titre }}</a></li>
-	    <li>Page courante</li>
-	{% endblock %}
+{% block breadcrumb %}
+    <li><a href="{{ url }}">{{ titre }}</a></li>
+    <li>Page courante</li>
+{% endblock %}
 ```
 
 ### La barre latérale gauche
@@ -85,11 +85,11 @@ Le block `breadcrumb` contient simplement une liste, chaque élément de la list
 `sidebar` qui contient la barre latérale gauche, dite "sidebar" donc. Le code minimal est le suivant : 
 
 ```html+django
-	{% block sidebar %}
-		<aside class="sidebar">
-			<!-- Votre code HTML -->
-		</aside>
-	{% endblock %}
+{% block sidebar %}
+	<aside class="sidebar">
+		<!-- Votre code HTML -->
+	</aside>
+{% endblock %}
 ```
 
 ### Titre et sous-titre (h1, h2)
@@ -97,9 +97,9 @@ Le block `breadcrumb` contient simplement une liste, chaque élément de la list
 `headline` qui n'est autre que le titre principal de la page (obligatoire) : 
 
 ```django
-	{% block headline %}
-		Forum général
-	{% endblock %}
+{% block headline %}
+	Forum général
+{% endblock %}
 ```
 
 Attention : Ne mettre que du texte. Le balisage est géré dans `base.html`
@@ -111,9 +111,9 @@ Attention : Ne mettre que du texte. Le balisage est géré dans `base.html`
 `content` contient le corps de la page.
 
 ```html+django
-	{% block content %}
-		<!-- Votre contenu HTML -->
-	{% endblock %}
+{% block content %}
+	<!-- Votre contenu HTML -->
+{% endblock %}
 ```
 
 
@@ -163,56 +163,56 @@ Le contenu peut être divers et varié, mais certaines parties sont communes. Il
 Utilisable pour le forum, des commentaires, messagerie privée, etc. Se décompose comme suit :
 
 ```html
-	<article class="forum-message">
-		<!-- À terme la div user suivante devra être une template à inclure pour avoir un affichage uniforme et centralisé -->
-        <div class="user">
-			<!-- Le lien vers le profil de l'utilisateur, sans oublier la classe avatar-link -->
-            <a href="#" class="avatar-link">
-				<!-- Avatar de l'utilisateur, sans oublier le alt vide et la classe avatar -->
-                <img src="http://lorempicsum.com/up/60/60/9" alt="" class="avatar">
-            </a>
+<article class="forum-message">
+	<!-- À terme la div user suivante devra être une template à inclure pour avoir un affichage uniforme et centralisé -->
+	<div class="user">
+		<!-- Le lien vers le profil de l'utilisateur, sans oublier la classe avatar-link -->
+		<a href="#" class="avatar-link">
+			<!-- Avatar de l'utilisateur, sans oublier le alt vide et la classe avatar -->
+			<img src="http://lorempicsum.com/up/60/60/9" alt="" class="avatar">
+		</a>
 
-			<!-- Le badge seulement si nécessaire -->
-            <span class="badge staff">Staff</span>
+		<!-- Le badge seulement si nécessaire -->
+		<span class="badge staff">Staff</span>
 
-			<!-- Métadonnées pour le staff/admin uniquement -->
-            <div class="user-metadata">
-                <a href="#" class="user-karma">0</a>
-                <a href="#">IPs</a>
-            </div>
-        </div>
+		<!-- Métadonnées pour le staff/admin uniquement -->
+		<div class="user-metadata">
+			<a href="#" class="user-karma">0</a>
+			<a href="#">IPs</a>
+		</div>
+	</div>
 
-        <div class="message">
-            <ul class="message-actions">
-				<!-- Attention, ces liens sont à afficher aux personnes en ayant les droits uniquement -->
-				<!-- Pas plus de 4 liens, sinon cela ne rentre plus sur mobile pour les staffeux -->
-                <li><a href="#" class="ico-after view">Masquer</a></li>
-                <li><a href="#" class="ico-after edit">Editer</a></li>
-                <li><a href="#" class="ico-after alert">Signaler</a></li>
-                <li><a href="#" class="ico-after cite">Citer</a></li>
-            </ul>
+	<div class="message">
+		<ul class="message-actions">
+			<!-- Attention, ces liens sont à afficher aux personnes en ayant les droits uniquement -->
+			<!-- Pas plus de 4 liens, sinon cela ne rentre plus sur mobile pour les staffeux -->
+			<li><a href="#" class="ico-after view">Masquer</a></li>
+			<li><a href="#" class="ico-after edit">Editer</a></li>
+			<li><a href="#" class="ico-after alert">Signaler</a></li>
+			<li><a href="#" class="ico-after cite">Citer</a></li>
+		</ul>
 
-            <div class="message-metadata">
-                <a href="#" class="username"><!-- Nom de l'utilisateur --></a>
-                <a href="#" class="date"><!-- Date (relative) du message --></a>
-            </div>
+		<div class="message-metadata">
+			<a href="#" class="username"><!-- Nom de l'utilisateur --></a>
+			<a href="#" class="date"><!-- Date (relative) du message --></a>
+		</div>
 
-            <div class="message-content">
-                <!-- Le message formaté par le parseur markdown (avec chaque paragraphe dans un <p> etc.) -->
-            </div>
+		<div class="message-content">
+			<!-- Le message formaté par le parseur markdown (avec chaque paragraphe dans un <p> etc.) -->
+		</div>
 
-            <div class="message-bottom">
-                <p class="signature">
-                    <!-- Le texte de la signature, sans conteneur (pas de <p> ni de <div>) -->
-                </p>
-                <div class="message-karma">
-                    <a href="#" class="tick ico-after">Cette réponse m'a aidé</a>
-                    <a href="#" class="upvote voted ico-after">+12</a>
-                    <a href="#" class="downvote ico-after">-2</a>
-                </div>
-            </div>
-        </div>
-    </article>
+		<div class="message-bottom">
+			<p class="signature">
+				<!-- Le texte de la signature, sans conteneur (pas de <p> ni de <div>) -->
+			</p>
+                	<div class="message-karma">
+				<a href="#" class="tick ico-after">Cette réponse m'a aidé</a>
+				<a href="#" class="upvote voted ico-after">+12</a>
+				<a href="#" class="downvote ico-after">-2</a>
+			</div>
+		</div>
+	</div>
+</article>
 ```
 
 ### Formulaires
@@ -235,11 +235,11 @@ Chaque champ doit se placer dans cette structure :
 Dans le cas d'une erreur, après retour de formulaire, il est possible de l'indiquer comme suit :
 
 ```html
-    <p>
-    	<label for="votreid">Texte</label>
-        <input type="text" id="votreid" placeholder="Le placeholder n'est pas obligatoire" class="field-error">
-        <span class="form-error">Message de l'erreur sur ce champ</span>
-    </p>
+<p>
+	<label for="votreid">Texte</label>
+	<input type="text" id="votreid" placeholder="Le placeholder n'est pas obligatoire" class="field-error">
+	<span class="form-error">Message de l'erreur sur ce champ</span>
+</p>
 ```
 
 Les paragraphes peuvent être contenus dans des `fieldset` si nécessaire. N'oubliez pas de mettre une `legend` à chacun de vos `fieldset`.
@@ -249,10 +249,10 @@ Les paragraphes peuvent être contenus dans des `fieldset` si nécessaire. N'oub
 Le seul "champ" un peu spécial est le textarea qui se verra agrémenté d'un tas d'outils d'aide à la rédaction du Markdown. Il devra simplement avoir la classe `md_editor` :
 
 ```html
-    <p>
-    	<label for="monediteur">Mon super éditeur</label>
-		<textarea name="monediteur" id="monediteur" cols="30" rows="10" class="md_editor"></textarea>
-    </p>
+<p>
+	<label for="monediteur">Mon super éditeur</label>
+	<textarea name="monediteur" id="monediteur" cols="30" rows="10" class="md_editor"></textarea>
+</p>
 ```
 
 Notez qu'il doit être contenu dans un paragraphe également.
@@ -263,10 +263,10 @@ Notez qu'il doit être contenu dans un paragraphe également.
 La liste des tags est une simple liste :
 
 ```html
-    <ul class="taglist">
-        <li><a href="#">SitesWeb</a></li>
-    	<li><a href="#">JavaScript</a></li>
-    </ul>
+<ul class="taglist">
+	<li><a href="#">SitesWeb</a></li>
+	<li><a href="#">JavaScript</a></li>
+</ul>
 ```
 
 Le `#` qui se place devant chaque tag est rajouté en CSS, inutile de le mettre ici.
@@ -279,19 +279,20 @@ Attention, la liste des tags se place **avant** la liste des auteurs s'il y en a
 Sur un article ou un tutoriels (et peut-être d'autres pages) pour afficher la liste des auteurs il faut utiliser la structure suivante : 
 
 ```html
-    <div class="authors content-wrapper">
-        <span class="authors-label">Auteurs : </span>
-        <ul>
-			<!-- Répétez autant de fois que nécessaire ce modèle de <li> -->
-            <li>
-                <a href="lien-vers-le-profil">
-					<!-- Le 'alt' vide est important, ne pas l’omettre -->
-                    <img src="http://lorempicsum.com/nemo/30/30/1" alt="" class="avatar">
-                    <!-- Nom de l'auteur 1 -->
-                </a>
-            </li>
-        </ul>
-    </div>
+<div class="authors content-wrapper">
+	<span class="authors-label">Auteurs : </span>
+	<ul>
+		<!-- Répétez autant de fois que nécessaire ce modèle de <li> -->
+		<li>
+			<a href="lien-vers-le-profil">
+				<!-- Le 'alt' vide est important, ne pas l’omettre -->
+				<img src="http://lorempicsum.com/nemo/30/30/1" alt="" class="avatar">
+				<!-- Nom de l'auteur 1 -->
+				Toto
+			</a>
+		</li>
+	</ul>
+</div>
 ```
 
 Attention, la liste des auteurs se place **après** la liste des tags s'il y en a une.
