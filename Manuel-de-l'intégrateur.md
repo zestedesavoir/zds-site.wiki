@@ -152,6 +152,7 @@ Le contenu peut être divers et varié, mais certaines parties sont communes. Il
 
 Utilisable pour le forum, des commentaires, messagerie privée, etc. Se décompose comme suit :
 
+```html
 	<article class="forum-message">
 		<!-- À terme la div user suivante devra être une template à inclure pour avoir un affichage uniforme et centralisé -->
         <div class="user">
@@ -202,7 +203,7 @@ Utilisable pour le forum, des commentaires, messagerie privée, etc. Se décompo
             </div>
         </div>
     </article>
-
+```
 
 ### Formulaires
 
@@ -214,18 +215,22 @@ La balise `form` peut bénéficier de la classe `form-alone` qui centrera le for
 
 Chaque champ doit se placer dans cette structure :
 
-	<p>
-    	<label for="votreid">Texte</label>
-        <input type="text" id="votreid" placeholder="Le placeholder n'est pas obligatoire">
-    </p>
+```html
+<p>
+    <label for="votreid">Texte</label>
+    <input type="text" id="votreid" placeholder="Le placeholder n'est pas obligatoire">
+</p>
+```
 
 Dans le cas d'une erreur, après retour de formulaire, il est possible de l'indiquer comme suit :
 
-	<p>
+```html
+    <p>
     	<label for="votreid">Texte</label>
         <input type="text" id="votreid" placeholder="Le placeholder n'est pas obligatoire" class="field-error">
         <span class="form-error">Message de l'erreur sur ce champ</span>
     </p>
+```
 
 Les paragraphes peuvent être contenus dans des `fieldset` si nécessaire. N'oubliez pas de mettre une `legend` à chacun de vos `fieldset`.
 
@@ -233,10 +238,12 @@ Les paragraphes peuvent être contenus dans des `fieldset` si nécessaire. N'oub
 
 Le seul "champ" un peu spécial est le textarea qui se verra agrémenté d'un tas d'outils d'aide à la rédaction du Markdown. Il devra simplement avoir la classe `md_editor` :
 
-	<p>
+```html
+    <p>
     	<label for="monediteur">Mon super éditeur</label>
 		<textarea name="monediteur" id="monediteur" cols="30" rows="10" class="md_editor"></textarea>
     </p>
+```
 
 Notez qu'il doit être contenu dans un paragraphe également.
 
@@ -245,10 +252,12 @@ Notez qu'il doit être contenu dans un paragraphe également.
 
 La liste des tags est une simple liste :
 
-	<ul class="taglist">
+```html
+    <ul class="taglist">
         <li><a href="#">SitesWeb</a></li>
     	<li><a href="#">JavaScript</a></li>
     </ul>
+```
 
 Le `#` qui se place devant chaque tag est rajouté en CSS, inutile de le mettre ici.
 
@@ -259,6 +268,7 @@ Attention, la liste des tags se place **avant** la liste des auteurs s'il y en a
 
 Sur un article ou un tutoriels (et peut-être d'autres pages) pour afficher la liste des auteurs il faut utiliser la structure suivante : 
 
+```html
     <div class="authors content-wrapper">
         <span class="authors-label">Auteurs : </span>
         <ul>
@@ -272,6 +282,7 @@ Sur un article ou un tutoriels (et peut-être d'autres pages) pour afficher la l
             </li>
         </ul>
     </div>
+```
 
 Attention, la liste des auteurs se place **après** la liste des tags s'il y en a une.
 
