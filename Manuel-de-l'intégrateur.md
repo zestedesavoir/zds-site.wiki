@@ -231,7 +231,7 @@ Les paragraphes peuvent être contenus dans des `fieldset` si nécessaire. N'oub
 
 #### Editeur markdown
 
-	Le seul "champ" un peu spécial est le textarea qui se verra agrémenté d'un tas d'outils d'aide à la rédaction du Markdown. Il devra simplement avoir la classe `md_editor` :
+Le seul "champ" un peu spécial est le textarea qui se verra agrémenté d'un tas d'outils d'aide à la rédaction du Markdown. Il devra simplement avoir la classe `md_editor` :
 
 	<p>
     	<label for="monediteur">Mon super éditeur</label>
@@ -250,7 +250,7 @@ La liste des tags est une simple liste :
     	<li><a href="#">JavaScript</a></li>
     </ul>
 
-Les `#` sont rajoutés en CSS, inutile de les rajouter ici.
+Le `#` qui se place devant chaque tag est rajouté en CSS, inutile de le mettre ici.
 
 Attention, la liste des tags se place **avant** la liste des auteurs s'il y en a une.
 
