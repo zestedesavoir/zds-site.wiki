@@ -328,7 +328,7 @@ Voici en détail l'utilité des classes et attributs de la div globale :
 - `mobile-all-links` signifie que tous les liens du bloc seront reportés dans la barre latérale ;
 	- Il est possible de ne pas utiliser cette classe, et de rajouter la classe `mobile-menu-link` sur les liens de la liste à reporter dans la barre latérale mobile ;
 	- Dans le cas où les liens sont sélectionnés un à un, il est préférable d'ajouter la classe `mobile-menu-hide` sur le bloc global, de façon à le cacher complètement. Par défaut, seuls les liens/blocs reportés (`mobile-menu-link` ou `mobile-all-links`) sont masqués.
-- `mobile-show-icon` indique qu'il faut afficher les icônes dans la barre latérale mobile (dans leur version blanche, géré automatiquement). Veillez à vérifier que toutes les icônes utilisées soient disponibles (cf : le tableau plus haut sur les icônes).
+- `mobile-show-ico` indique qu'il faut afficher les icônes dans la barre latérale mobile (dans leur version blanche, géré automatiquement). Veillez à vérifier que toutes les icônes utilisées soient disponibles (cf : le tableau plus haut sur les icônes).
 - L'attribut `data-title` contient le titre du bloc qui sera affiché dans la sidebar mobile/tablette.
 
 ### Sommaires
