@@ -339,7 +339,15 @@ Il est possible d'avoir un niveau de plus pour mettre des sous-liens. Pour ce fa
 
 Tous les `<h4>` du sommaire (parties) doivent avoir un attribut `data-num` pour numéroter les chapitres (chiffres romains). Il en va de même pour les sous-parties, mais directement sur le lien (chiffres arabes).
 
-### Aurtes
+### Accordéon
+
+Pour rendre un bloc / toute la sidebar comme un accordéon, il suffit d'ajouter la classe `accordeon` sur le conteneur.
+
+Les listes ayant un lien défini comme "current" (comme dans le sommaire d'un tutoriels) ne seront pas rétractée par défaut.
+
+Voir l'exemple ci-dessous.
+
+### Autres
 
 Pour mettre en valeur un sujet non-lu ou le chapitre courant, utiliser la classe `unread` sur le lien concerné.
 
@@ -352,7 +360,8 @@ Exemple de code d'un sommaire, ayant une boite en dessous, à peu près tout ce 
 ```html
 {% block sidebar %}
 	<aside class="sidebar sommaire mobile-menu-hide">
-		<div class="mobile-menu-bloc" data-title="Sommaire du tutoriel">
+		<!-- La classe accordeon va rendre le contenu de ce bloc tel un accordéon (basé sur les h4 + ul) -->
+		<div class="mobile-menu-bloc accordeon" data-title="Sommaire du tutoriel">
 			<h3>Sommaire</h3>
 			<h4 data-num="I"><a href="#" class="mobile-menu-link">Les bases du JavaScript</a></h4>
 			<ul>
@@ -360,6 +369,7 @@ Exemple de code d'un sommaire, ayant une boite en dessous, à peu près tout ce 
 				<li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
 			</ul>
 			<h4 data-num="II"><a href="#" class="mobile-menu-link">Modelez vos pages web</a></h4>
+			<!-- Ce <ul> ne sera pas rétracté car il possède un <li> qui a la classe 'current' -->
 			<ul>
 				<li class="current">
 					<a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink unread">Manipuler le code HTML (Partie 1/2)</a>
