@@ -349,38 +349,38 @@ Dans certains cas, il n'y a pas besoin de sous-titre (niveau h4). Il faut donc a
 
 Exemple de code d'un sommaire, ayant une boite en dessous, à peu près tout ce qui est a été détaillé est utilisé ci-dessous :
 
-```django
+```django+html
 {% block sidebar %}
-	    <aside class="sidebar sommaire mobile-menu-hide">
-        <div class="mobile-menu-bloc" data-title="Sommaire du tutoriel">
-            <h3>Sommaire</h3>
-            <h4 data-num="I"><a href="#" class="mobile-menu-link">Les bases du JavaScript</a></h4>
-            <ul>
-                <li><a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
-                <li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
-            </ul>
-            <h4 data-num="II"><a href="#" class="mobile-menu-link">Modelez vos pages web</a></h4>
-            <ul>
-                <li class="current">
-                    <a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink unread">Manipuler le code HTML (Partie 1/2)</a>
-                    <ul class="mobile-menu-bloc mobile-all-links" data-title="Sommaire du chapitre">
-                        <li><a href="#">Naviguer entre les noeuds</a></li>
-                        <li><a href="#">Créer et insérer des éléments</a></li>
-                        <li><a href="#">Notions sur les références</a></li>
-                    </ul>
-                </li>
-                <li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
-                <li><a href="#" data-num="3" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit.</a></li>
-                <li><a href="#" data-num="4" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
-            </ul>
-        </div>
+	<aside class="sidebar sommaire mobile-menu-hide">
+		<div class="mobile-menu-bloc" data-title="Sommaire du tutoriel">
+			<h3>Sommaire</h3>
+			<h4 data-num="I"><a href="#" class="mobile-menu-link">Les bases du JavaScript</a></h4>
+			<ul>
+				<li><a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
+				<li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
+			</ul>
+			<h4 data-num="II"><a href="#" class="mobile-menu-link">Modelez vos pages web</a></h4>
+			<ul>
+				<li class="current">
+					<a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink unread">Manipuler le code HTML (Partie 1/2)</a>
+					<ul class="mobile-menu-bloc mobile-all-links" data-title="Sommaire du chapitre">
+						<li><a href="#">Naviguer entre les noeuds</a></li>
+						<li><a href="#">Créer et insérer des éléments</a></li>
+						<li><a href="#">Notions sur les références</a></li>
+					</ul>
+				</li>
+				<li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
+				<li><a href="#" data-num="3" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit.</a></li>
+				<li><a href="#" data-num="4" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
+			</ul>
+		</div>
 
-        <h3>Validation</h3>
-        <ul class="sidebar-standalone mobile-menu-bloc mobile-all-links mobile-show-ico" data-title="Validation">
-            <li><a href="#" class="ico-after arrow-right blue">Version hors ligne</a></li>
-            <li><a href="#" class="ico-after blue">Historique</a></li>
-        </ul>
-    </aside>
+		<h3>Validation</h3>
+		<ul class="sidebar-standalone mobile-menu-bloc mobile-all-links mobile-show-ico" data-title="Validation">
+			<li><a href="#" class="ico-after arrow-right blue">Version hors ligne</a></li>
+			<li><a href="#" class="ico-after blue">Historique</a></li>
+		</ul>
+	</aside>
 {% endblock %}
 ```
 
