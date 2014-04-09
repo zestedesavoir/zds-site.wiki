@@ -301,4 +301,89 @@ Attention, la liste des auteurs se place **après** la liste des tags s'il y en 
 Barre latérale gauche
 ---------------------
 
-TODO: SOON (TM)
+Cette partie est relativement complexe, notamment car la sidebar est différente selon les supports mais que tout est géré par le CSS/JS. Il faut donc bien veiller à tout respecter et ne rien oublier.
+
+### Les blocs de la sidebar
+
+La barre latérale est divisible en un nombre infini de parties. Il est préférable de ne pas dépasser 3 blocs. Chaque bloc est construit de la façon suivante :
+
+```html
+<!-- Cette div est présente dans le but de décrire le comportement de ce bloc pour la sidebar mobile/tablette. -->
+<div class="mobile-menu-bloc mobile-all-links mobile-show-ico" data-title="Actions sur ce sujet">
+	<!-- Le titre de chaque bloc est obligatoire. Le span ayant la class wide ajoute du texte sur les écrans larges -->
+	<h3>Actions <span class="wide">sur ce sujet</span></h3>
+	
+	<!-- Lorsqu'il n'y a pas de sous-titre, il faut ajouter la classe sidebar-standalone à la liste pour qu'elle soit correctement positionnée -->
+	<ul class="sidebar-standalone">
+		<!-- Les différents liens, le contenu de l'attribut class est facultatif. Il permet ici de rajouter une icône -->
+		<li><a href="#" class="ico-after view blue">Suivre ce sujet</a></li>
+		<li><a href="#" class="ico-after tick active">Marquer comme résolu</a></li>
+	</ul>
+</div>
+```
+
+Voici en détail l'utilité des classes et attributs de la div globale :
+
+- `mobile-menu-bloc` créera un bloc dans la barre latérale mobile ;
+- `mobile-all-links` signifie que tous les liens du bloc seront reportés dans la barre latérale ;
+	- Il est possible de ne pas utiliser cette classe, et de rajouter la classe `mobile-menu-link` sur les liens de la liste à reporter dans la barre latérale mobile ;
+	- Dans le cas où les liens sont sélectionnés un à un, il est préférable d'ajouter la classe `mobile-menu-hide` sur le bloc global, de façon à le cacher complètement. Par défaut, seuls les liens/blocs reportés (`mobile-menu-link` ou `mobile-all-links`) sont masqués.
+- `mobile-show-icon` indique qu'il faut afficher les icônes dans la barre latérale mobile (dans leur version blanche, géré automatiquement). Veillez à vérifier que toutes les icônes utilisées soient disponibles (cf : le tableau plus haut sur les icônes).
+- L'attribut `data-title` contient le titre du bloc qui sera affiché dans la sidebar mobile/tablette.
+
+### Sommaires
+
+Les pages qui possèdent un sommaire dans leur barre latérale doivent avoir la classe `sommaire` sur la balise `<aside>`.
+
+Il est possible d'avoir un niveau de plus pour mettre des sous-liens. Pour ce faire, les sous-liens devront avoir la classe `mobile-menu-sublink`.
+
+Tous les `<h4>` du sommaire (parties) doivent avoir un attribut `data-num` pour numéroter les chapitres (chiffres romains). Il en va de même pour les sous-parties, mais directement sur le lien (chiffres arabes).
+
+### Aurtes
+
+Pour mettre en valeur un sujet non-lu ou le chapitre courant, utiliser la classe `unread` sur le lien concerné.
+
+Dans certains cas, il n'y a pas besoin de sous-titre (niveau h4). Il faut donc ajouter la classe `sidebar-standalone` sur la liste (ul) pour que les marges s'ajustent correctement.
+
+### Exemple
+
+Exemple de code d'un sommaire, ayant une boite en dessous, à peu près tout ce qui est a été détaillé est utilisé ci-dessous :
+
+```django
+{% block sidebar %}
+	    <aside class="sidebar sommaire mobile-menu-hide">
+        <div class="mobile-menu-bloc" data-title="Sommaire du tutoriel">
+            <h3>Sommaire</h3>
+            <h4 data-num="I"><a href="#" class="mobile-menu-link">Les bases du JavaScript</a></h4>
+            <ul>
+                <li><a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
+                <li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
+            </ul>
+            <h4 data-num="II"><a href="#" class="mobile-menu-link">Modelez vos pages web</a></h4>
+            <ul>
+                <li class="current">
+                    <a href="#" data-num="1" class="mobile-menu-link mobile-menu-sublink unread">Manipuler le code HTML (Partie 1/2)</a>
+                    <ul class="mobile-menu-bloc mobile-all-links" data-title="Sommaire du chapitre">
+                        <li><a href="#">Naviguer entre les noeuds</a></li>
+                        <li><a href="#">Créer et insérer des éléments</a></li>
+                        <li><a href="#">Notions sur les références</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" data-num="2" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor.</a></li>
+                <li><a href="#" data-num="3" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit.</a></li>
+                <li><a href="#" data-num="4" class="mobile-menu-link mobile-menu-sublink">Lorem ipsum dolor sit amet.</a></li>
+            </ul>
+        </div>
+
+        <h3>Validation</h3>
+        <ul class="sidebar-standalone mobile-menu-bloc mobile-all-links mobile-show-ico" data-title="Validation">
+            <li><a href="#" class="ico-after arrow-right blue">Version hors ligne</a></li>
+            <li><a href="#" class="ico-after blue">Historique</a></li>
+        </ul>
+    </aside>
+{% endblock %}
+```
+
+--------------
+
+La suite à venir...
