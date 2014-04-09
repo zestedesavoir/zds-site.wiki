@@ -349,7 +349,7 @@ Dans certains cas, il n'y a pas besoin de sous-titre (niveau h4). Il faut donc a
 
 Exemple de code d'un sommaire, ayant une boite en dessous, à peu près tout ce qui est a été détaillé est utilisé ci-dessous :
 
-```django+html
+```html
 {% block sidebar %}
 	<aside class="sidebar sommaire mobile-menu-hide">
 		<div class="mobile-menu-bloc" data-title="Sommaire du tutoriel">
