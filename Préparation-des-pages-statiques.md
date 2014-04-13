@@ -1,4 +1,6 @@
-Cette page de wiki est là pour préparer les pages statiques du site :
+Cette page de wiki est là pour préparer les pages statiques du site.
+
+**Il y a une branche "issues_pages_statiques" pour ces pages.**
 
 # Page de contact
 ## Texte
