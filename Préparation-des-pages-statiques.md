@@ -9,6 +9,7 @@ Ici le texte de la page de contact
 
 ***
 ## Discussion
+Un début de discussion ici: https://github.com/Taluu/ZesteDeSavoir/issues/279
 
 # Page "A propos"
 ## Texte
