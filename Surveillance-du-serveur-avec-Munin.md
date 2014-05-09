@@ -19,3 +19,22 @@ Le serveur est prêté par SpaceFox. Ceci évite d'avoir un serveur sur la prod 
 * Mot de passe : demande par MP
 * Le serveur n'est pas dédié à ZdS, vous pouvez aller regarder les autres stats mais elles n'ont pas grand intérêt je pense...
 
+# Installation de Munin sur le serveur
+
+Munin fonctionne avec un serveur (qui récolte les données et trace les graphes) et une série de nœuds (les serveurs monitorés, qui se contentent de fournir les données à la demande).
+
+La connexion se fait via un tunnel SSH, pour éviter les problèmes d'ouvertures de port.
+
+## Installation du noeud
+
+Sous root :
+
+```
+apt-get install munin-node libcache-cache-perl
+```
+munin-node est le nœud Munin, libcache-cache-perl est une bibliothèque indispensable pour monitorer MySQL.
+
+## Configuration du noeud
+
+Par défaut, le nœud aura le nom défini comme hostname dans la machine. On peut le changer dans le fichier /etc/munin/munin-node.conf grâce à la directive host_name (spécifique à Munin).
+Si le fichier de configuration du nœud a été modifié, il faut redémarrer le service pour que les changements soient pris en compte : `service munin-node restart`
