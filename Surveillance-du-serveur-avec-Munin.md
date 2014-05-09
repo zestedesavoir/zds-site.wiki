@@ -97,3 +97,7 @@ server {
 ```
 
 Activer ce site, recharger la conf nginx, activer la surveillance nginx comme indiqué dans les suggestion Munin, redémarrer le noeud Munin.
+
+## Surveillance de Django lui-même
+
+Test de https://github.com/ccnmtl/django-munin
