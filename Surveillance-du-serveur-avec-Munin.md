@@ -34,7 +34,7 @@ apt-get install munin-node libcache-cache-perl
 ```
 munin-node est le nœud Munin, libcache-cache-perl est une bibliothèque indispensable pour monitorer MySQL.
 
-## Configuration du noeud
+## Configuration générale du noeud
 
 Par défaut, le nœud aura le nom défini comme hostname dans la machine. On peut le changer dans le fichier /etc/munin/munin-node.conf grâce à la directive host_name (spécifique à Munin).
 Si le fichier de configuration du nœud a été modifié, redémarrer le service pour que les changements soient pris en compte : `service munin-node restart`.
@@ -54,3 +54,25 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCy+mHVvPg9ab/4V/pO/R5GqIPpJ/cLAn0s5J9Ji1HS
 Depuis le serveur Munin, vérifier que l’on peut se connecter sur le nœud en SSH : `ssh munin@{adresse_du_noeud}`
 
 C'est tout. Pas d"ouverture de ports ni d’autorisations d’IP distantes à paramétrer : toute la connexion est gérée par SSH. Du point de vue du nœud Munin, le serveur est local.
+
+Il faut aussi ajouter le nœud à la liste côté serveur.
+
+## Configuration des plugins par défaut
+
+Les plugins suggérés sont visibles avec `munin-node-configure --suggest`
+
+Munin fournit les commandes à lancer pour activer ces plugins avec `munin-node-configure --suggest --shell`.
+
+## Le cas de MySQL
+
+Munin pour MySQL nécessite `libcache-cache-perl`. Ceci installé, les commandes sont dans le _suggest_.
+
+Astuce : le plugin envoie une erreur critique quand InnoDB a moins de 2 Go de tablespace libre... sauf que la configuration par défaut est de 10 Mo en auto-increment !
+
+Le mieux est de désactiver cette alerte ; pour ce faire il suffit de créer un fichier de configuration /etc/munin/plugin-conf.d/mysql_innodb.conf :
+
+```
+[mysql_innodb]
+env.warning 0
+env.critical 0
+```
