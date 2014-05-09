@@ -37,4 +37,20 @@ munin-node est le nœud Munin, libcache-cache-perl est une bibliothèque indispe
 ## Configuration du noeud
 
 Par défaut, le nœud aura le nom défini comme hostname dans la machine. On peut le changer dans le fichier /etc/munin/munin-node.conf grâce à la directive host_name (spécifique à Munin).
-Si le fichier de configuration du nœud a été modifié, il faut redémarrer le service pour que les changements soient pris en compte : `service munin-node restart`
+Si le fichier de configuration du nœud a été modifié, redémarrer le service pour que les changements soient pris en compte : `service munin-node restart`.
+
+Par défaut l'utilisateur n"a pas de shell configuré. On lui en ajoute un : `chsh -s /bin/sh munin`
+
+Se connecter à l'utilisateur munin : `su - munin`
+
+Ajouter la clé du serveur dans le fichier d’autorisations SSH de l’utilisateur munin du serveur : `~./ssh/authorized_keys`
+
+La clé publique du serveur Munin utilisé est :
+ 
+```
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCy+mHVvPg9ab/4V/pO/R5GqIPpJ/cLAn0s5J9Ji1HSyXq1A4Th+m8dTIwz0JdEzY2bgwWSfBQEcbkjKpi2/Iq0eKZIDS8sLK8kpKf0rKr930FU5eI+cB1FXRAs+yuNwAt30VjaRKee+0YUVUeovbpA67yq4vuIY3sOjXAgVlfk/Ut0q0dK0WIaQKYrp5MIhIhGR4LWLatvE4TAMsHdUQm3LD+/YoeCYfD5br0b6wEDyth2mNpQgh3rxxp2zMiyQeZ/k47li3W5tDp+jYWb2SwvrNaTVzr6SREvlyqmxPmILsXGdNC6ywVDYLsVGHjl4cOIcWg7KnQXDdH9LPjU/s5V munin@sd-41281
+```
+
+Depuis le serveur Munin, vérifier que l’on peut se connecter sur le nœud en SSH : `ssh munin@{adresse_du_noeud}`
+
+C'est tout. Pas d"ouverture de ports ni d’autorisations d’IP distantes à paramétrer : toute la connexion est gérée par SSH. Du point de vue du nœud Munin, le serveur est local.
