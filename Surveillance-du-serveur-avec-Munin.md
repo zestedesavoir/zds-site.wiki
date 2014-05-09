@@ -39,6 +39,8 @@ munin-node est le nœud Munin, libcache-cache-perl est une bibliothèque indispe
 Par défaut, le nœud aura le nom défini comme hostname dans la machine. On peut le changer dans le fichier /etc/munin/munin-node.conf grâce à la directive host_name (spécifique à Munin).
 Si le fichier de configuration du nœud a été modifié, redémarrer le service pour que les changements soient pris en compte : `service munin-node restart`.
 
+**Attention !** Comme les données sont récupérées toutes les 5 minutes et qu'il faut en général 2 données pour avoir un affichage pas déconnant, **il faut attendre 10 minutes pour être sûr d'avoir les changements sur le serveur**. Des _vraies_ minutes avec toutes les secondes dedans...
+
 Par défaut l'utilisateur n"a pas de shell configuré. On lui en ajoute un : `chsh -s /bin/sh munin`
 
 Se connecter à l'utilisateur munin : `su - munin`
@@ -76,3 +78,22 @@ Le mieux est de désactiver cette alerte ; pour ce faire il suffit de créer un 
 env.warning 0
 env.critical 0
 ```
+
+## Monitorer nginx
+
+Pour que nginx soit monitoré, il doit exposer ses statistiques. Pour ce faire, créer un fichier  /etc/nginx/sites-available/status qui contient :
+
+```
+server {
+        server_name localhost;
+        access_log off;
+        location /nginx_status {
+                stub_status on;    # activate stub_status module
+                access_log off;
+                allow 127.0.0.1;   # restrict access to local only
+                deny all;
+        }
+}
+```
+
+Activer ce site, recharger la conf nginx, activer la surveillance nginx comme indiqué dans les suggestion Munin, redémarrer le noeud Munin.
