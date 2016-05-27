@@ -4,11 +4,15 @@ Voici le code, au cas où :
 
 ```bash
 #!/bin/bash
+
+ZDS_ENV_PATH_PROD="/opt/zds/zdsenv/"
+ZDS_ENV_PATH_BETA="/opt/zdsenv/"
+
 read -p "ATTENTION ! Ceci va supprimer TOUS LES TESTS faits sur la bêta et l'aligner avec la prod. Voulez-vous continuer ? [oui/NON] (en toutes lettres) " REPLY
 if [[ ! $REPLY = "oui" ]]
 then
-	echo "OK, au revoir."
-	exit 1
+    echo "OK, au revoir."
+    exit 1
 fi
 read -p "Arrêtez ZdS sur la bêta (sudo systemctl stop nginx.service) et appuyez sur une <entrée> pour continuer" -r
 
@@ -21,13 +25,13 @@ rsync -avz --progress ${DUMP} beta.zestedesavoir.com:${DUMP}
 rm ${DUMP}
 
 echo "========== Synchronisation du contenu public… =========="
-rsync -av --delete-after --progress /opt/zdsenv/ZesteDeSavoir/contents-public/ beta.zestedesavoir.com:/opt/zdsenv/ZesteDeSavoir/contents-public
+rsync -av --delete-after --progress ${ZDS_ENV_PATH_PROD}ZesteDeSavoir/contents-public/ beta.zestedesavoir.com:${ZDS_ENV_PATH_BETA}ZesteDeSavoir/contents-public
 
 echo "========== Synchronisation du contenu privé… =========="
-rsync -av --delete-after --progress /opt/zdsenv/ZesteDeSavoir/contents-private/ beta.zestedesavoir.com:/opt/zdsenv/ZesteDeSavoir/contents-private
+rsync -av --delete-after --progress ${ZDS_ENV_PATH_PROD}ZesteDeSavoir/contents-private/ beta.zestedesavoir.com:${ZDS_ENV_PATH_BETA}ZesteDeSavoir/contents-private
 
 echo "========== Synchronisation des médias… =========="
-rsync -av --delete-after --progress /opt/zdsenv/ZesteDeSavoir/media/ beta.zestedesavoir.com:/opt/zdsenv/ZesteDeSavoir/media
+rsync -av --delete-after --progress ${ZDS_ENV_PATH_PROD}ZesteDeSavoir/media/ beta.zestedesavoir.com:${ZDS_ENV_PATH_BETA}ZesteDeSavoir/media
 
 echo "========== Finalisation =========="
 echo "SUR LE SERVEUR DE BÊTA, compte zds :"
