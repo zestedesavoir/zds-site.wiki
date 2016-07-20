@@ -8,7 +8,7 @@ Voici le code, au cas où :
 ZDS_PROD_PATH="/opt/zds/data/"
 ZDS_BETA_PATH="/opt/zdsenv/ZesteDeSavoir/"
 ZDS_PROD_MYSQL_USER="zds"
-ZDS_PROD_MYSQL_BETA="root"
+ZDS_BETA_MYSQL_USER="root"
 
 read -p "ATTENTION ! Ceci va supprimer TOUS LES TESTS faits sur la bêta et l'aligner avec la prod. Voulez-vous continuer ? [oui/NON] (en toutes lettres) " REPLY
 if [[ ! $REPLY = "oui" ]]
