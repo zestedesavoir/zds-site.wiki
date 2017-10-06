@@ -1,5 +1,5 @@
 ## Mise en production
-- avant de lancer la mise en prod : 
+- Avant de lancer la mise en prod :
     - supprimez le virtualenv
     - créez un nouveau virtualenv avec python3
     - n'oubliez pas de faire les bons liens vers les data/assets
@@ -10,6 +10,6 @@
 ## Fonctionnalités à tester en bêta
 
 - Fonctionnement des casquettes liées à des groupes
-- fonctionnement global des tutoriels (notamment l'historique), en prenant soin de mettre des contenus avec des caractères spéciaux et autre dans les messages de commit.
+- Fonctionnement global des tutoriels (notamment l'historique), en prenant soin de mettre des contenus avec des caractères spéciaux et autre dans les messages de commit.
 - Liste des casquettes
 - L'admin Django
