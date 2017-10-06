@@ -5,8 +5,11 @@
     - n'oubliez pas de faire les bons liens vers les data/assets
     - installez libmysqlclient-dev (`sudo apt install libmysqlclient-dev`)
 - Via l'admin Django, lier les casquettes `Staff`, `Communication`, `Conseil d'Administration` et `Équipe technique` au groupe leur correspondant.
+- Via l'admin Django, marquer comme `is_staff` les casquettes `Staff`, `Équipe technique`, `Communication`, `Conseil d'Administration`, `DTC`, `Presse-Agrume`, `Maintainer` et `Release Manager`.
 
 ## Fonctionnalités à tester en bêta
 
 - Fonctionnement des casquettes liées à des groupes
 - fonctionnement global des tutoriels (notamment l'historique), en prenant soin de mettre des contenus avec des caractères spéciaux et autre dans les messages de commit.
+- Liste des casquettes
+- L'admin Django
