@@ -1,4 +1,5 @@
 ## Mise en production
+- Mettre à jour les fichiers de traduction pour les instances les utilisant.
 - Avant de lancer la mise en prod :
     - supprimez le virtualenv
     - créez un nouveau virtualenv avec python3
@@ -13,3 +14,4 @@
 - Fonctionnement global des tutoriels (notamment l'historique), en prenant soin de mettre des contenus avec des caractères spéciaux et autre dans les messages de commit.
 - Liste des casquettes
 - L'admin Django
+- Les corrections typographiques ayant été apportées
