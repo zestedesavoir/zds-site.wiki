@@ -11,4 +11,8 @@
 
 # v28
 
+- Nouvelle interface de rédaction
+
+# v29
+
 - Haha, ça sera la surprise :upside_down_face: 
