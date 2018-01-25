@@ -2,7 +2,7 @@
 
 ### Après avoir lancé le script d'upgrade mais avant de redémarrer le service zds
 - assurez-vous que la variable `$HOME` existe et possède une valeur cohérente
-- npm install -g yarn pm2
+- `npm install -g yarn pm2`
 - dans le repo : 
 ```
 cd zmd
