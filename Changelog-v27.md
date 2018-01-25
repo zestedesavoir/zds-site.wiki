@@ -1,3 +1,20 @@
 ## Mise en production
 
+### Après avoir lancé le script d'upgrade mais avant de redémarrer le service zds
+- assurez-vous que la variable `$HOME` existe et possède une valeur cohérente
+- npm install -g yarn pm2
+- dans le repo : 
+```
+cd zmd
+yarn install
+pm2 start
+cd ..
+./scripts/install_resources.sh
+./scripts/install_fonts.sh
+```
+
 ## Fonctionnalités à tester en bêta
+
+- tout ce qui nécessite du markdown
+- les PDF (nouveauté)
+- les epubs (nouveauté)
