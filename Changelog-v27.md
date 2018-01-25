@@ -1,6 +1,7 @@
 ## Mise en production
 
 ### Après avoir lancé le script d'upgrade mais avant de redémarrer le service zds
+- installez nodejs https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions
 - assurez-vous que la variable `$HOME` existe et possède une valeur cohérente
 - `npm install -g yarn pm2`
 - dans le repo : 
