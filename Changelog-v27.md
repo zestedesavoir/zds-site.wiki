@@ -17,5 +17,8 @@ cd ..
 ## Fonctionnalités à tester en bêta
 
 - tout ce qui nécessite du markdown
+    - les forums (vérifier que ça fonctionne et que le design n'est pas cassé aussi bien avec des nouveaux messages qu'avec des anciens qu'on modifie)
+    - les contenus (idem)
 - les PDF (nouveauté)
 - les epubs (nouveauté)
+- publication partielle (nouveauté)
