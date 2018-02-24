@@ -1,4 +1,7 @@
 ## Mise en production
+### Avant de mettre à jour ZDS
+
+Suivre les instructions pour installer le serveur zmarkdown : https://gist.github.com/vhf/161206d6fb1d158b09e366561cef02e3
 
 ### Après avoir lancé le script d'upgrade mais avant de redémarrer le service zds
 - installez nodejs https://nodejs.org/en/download/package-manager/#debian-and-ubuntu-based-linux-distributions
