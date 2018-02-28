@@ -16,8 +16,7 @@ cd ..
 ./scripts/install_resources.sh
 ./scripts/install_fonts.sh
 ```
-`ZMD_V=5.1.0`
-------------
+
 
 ### Changements dans le systemd
 
