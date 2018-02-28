@@ -78,7 +78,28 @@ service munin-node restart
 # make sure you get one `yes` per above link (8)
 sudo -H -u munin munin-node-configure | grep '^zmd_'
 ```
+### Changements dans le systemd
 
+#### Le watchdog
+changer le fichier `/etc/systemd/system/zds-watchdog.service` en
+```
+[Unit]
+Description=Zeste de Savoir - Watchdog
+After=network.target
+
+[Service]
+User=zds
+Group=zds
+Environment=ZDS_CONFIG=/opt/zds/config.toml
+Environment=DJANGO_SETTINGS_MODULE=zds.settings.prod
+#WorkingDirectory=/opt/zds/zdsenv/zds-site
+WorkingDirectory=/opt/zds/app
+ExecStart=/opt/zds/zdsenv/bin/python /opt/zds/app/manage.py publication_watchdog
+ExecStop=/bin/kill -s TERM $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+```
 
 
 ## Fonctionnalités à tester en bêta
