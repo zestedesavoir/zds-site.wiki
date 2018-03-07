@@ -12,7 +12,11 @@ Suivre les instructions pour installer le serveur zmarkdown : https://gist.githu
 cd zmd
 yarn install
 pm2 start
-cd ..
+
+```
+En tant que user zds, à la racine de app
+```
+rm "$HOME/.texlive/extra_packages_cache.txt"
 ./scripts/install_resources.sh
 ./scripts/install_fonts.sh
 ```
@@ -32,9 +36,8 @@ User=zds
 Group=zds
 Environment=ZDS_CONFIG=/opt/zds/config.toml
 Environment=DJANGO_SETTINGS_MODULE=zds.settings.prod
-#WorkingDirectory=/opt/zds/zdsenv/zds-site
 WorkingDirectory=/opt/zds/app
-ExecStart=/opt/zds/zdsenv/bin/python /opt/zds/app/manage.py publication_watchdog
+ExecStart=/opt/zds/wrapper publication_watchdog
 ExecStop=/bin/kill -s TERM $MAINPID
 
 [Install]
