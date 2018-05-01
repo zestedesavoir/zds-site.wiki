@@ -6,7 +6,7 @@
 
 # v28
 
-- Nouvelle interface de rédaction
+- Nouvelle interface d'upload d'image
 - Statistiques
 
 # v29
