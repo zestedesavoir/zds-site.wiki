@@ -26,7 +26,8 @@ La feuille de route ici présente présentera donc :
 - favicon pour signifier qu'une nouvelle notif est là
 - compteur sur les billets à valider
 - installation en une commande
-
+- meilleure documentation, centralisée sur [docs.zestedesavoir.com](https://docs.zestedesavoir.com)
+- katex 0.10.0
 
 ## v28
 
@@ -37,15 +38,27 @@ La feuille de route ici présente présentera donc :
 
 ### Ajouts par les développeurs
 
-- installation *via* docker
+- mise en une des tuto
 - API des galeries
-- meilleure documentation, centralisée sur [docs.zestedesavoir.com](https://docs.zestedesavoir.com)
-- utilisation des `ModelForm` pour rendre le code plus maintenable
-# v29
 
-- Sondage à créer le 15 septembre
+### Forcément en v28.1 et pas après
+
+- django 2.x (il y a des bugs que cette version seulement corrige)
+- le texte dans l’éditeur persiste
+- refacto de la page des membres
+
+### dans la branche 28.x
+
+- l’api des contenus
+- clarification de l'affichage des bouton "ajouter une partie/ajouter une section" dans l'interface
 
 ### En discussion
 
 - API des tutoriels https://github.com/zestedesavoir/zds-site/pull/4767
 - Nouvelle page de profil : https://zestedesavoir.com/forums/sujet/9222/nouvelle-page-de-profil/
+
+# v29
+
+- Parcours de contenu
+- interface de relecture des contenus
+
