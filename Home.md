@@ -2,6 +2,8 @@ Ce wiki contient les _changelogs_ des différentes versions du site, qui incluen
 
 La documentation du site est disponible à ce lien : https://docs.zestedesavoir.com/
 
+# Sommaire de la documentation :
+
 <!-- https://www.browserling.com/tools/html-to-markdown -->
 
 *   [Installation](https://docs.zestedesavoir.com/)
